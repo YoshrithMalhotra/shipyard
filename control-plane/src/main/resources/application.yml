@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: shipyard-control-plane
+  datasource:
+    url: ${SHIPYARD_DB_URL:jdbc:postgresql://localhost:5432/shipyard}
+    username: ${SHIPYARD_DB_USER:shipyard}
+    password: ${SHIPYARD_DB_PASSWORD:shipyard}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate   # Flyway owns the schema; Hibernate only checks it
+  flyway:
+    locations: classpath:db/migration
+
+server:
+  port: ${SHIPYARD_PORT:8080}
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
